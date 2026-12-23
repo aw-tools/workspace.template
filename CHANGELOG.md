@@ -84,7 +84,7 @@ scope.
 
 ### 12 — Update register paths when an engagement is archived
 
-- **Date:** 2026-12-03
+- **Date:** 2026-12-23
 - **Template ref:** `doc/register-pointer-follow`
 - **Paths:** `context/artefacts.md`
 - **Kind:** `adapt`
