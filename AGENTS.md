@@ -150,7 +150,9 @@ templates, `aw lint` enforces both at commit time.
 - **Closing an engagement closes its episodic artefacts** — when an engagement's
   registry status leaves `open`, every plan, spec, and ledger in its directory
   moves to `closed` in the same commit; the lint blocks a closed engagement that
-  still holds an `open` episodic artefact.
+  still holds an `open` episodic artefact. Moving its directory to
+  `context/archive/` breaks the paths that cite it, and the lint does not report
+  them: update them as `Engagement lifecycle` in `context/artefacts.md` says.
 - **Every engagement declares its `remits`** — the standing areas of
   responsibility its work counts against, as a list in the registry; `[]` is a
   deliberate "none", absence is an error. A thread leaves its engagement when it

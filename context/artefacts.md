@@ -119,7 +119,8 @@ commit adds no entry. `aw lint` compares no words: it fails a lost entry, a
 dropped mark or an added entry, but does not check the order of entries. It
 reports the changes of wording, grouped, warning of one confined to one or two
 entries. Give the human your reading of each warning, and commit only after
-their yes.
+their yes. The path update described under `Engagement lifecycle` is the one
+exception: its warnings need no reading for the human.
 
 ## Routing — the subject owns the record
 
@@ -214,6 +215,28 @@ directions: an open engagement found under `context/archive/`, or a closed one
 still under `context/engagements/`, is a finding. Archiving is not mandatory — a
 closed engagement whose ephemera all graduated by deletion is free to have no
 directory at all, exactly as before.
+
+Moving the directory breaks the paths that cite it. `aw lint` does not report
+them, so search `context/` for `engagements/<name>` and update them in two
+steps:
+
+1. **In the closing commit**, the paths in standing artefacts, such as
+   `FINDINGS.md` and `NOTES.md`, and in open engagements.
+2. **In the next commit**, the paths in binding registers, such as
+   `DECISIONS.md`. This needs the `supersession-marks` opt-in, because the
+   commit is a declared format change. Set `reformatted` to a value that differs
+   from the committed one, so a second change on the same date takes a suffix.
+   The commit holds nothing else: stage it and run `aw lint` before committing,
+   and undo every change of wording it reports that is not a path following its
+   target. If no path in a binding register needs updating, skip this commit and
+   leave `reformatted` alone.
+
+To update a path, change `engagements/` in it to `archive/`, and only where the
+file or directory it names exists under `context/archive/<name>/`; a path to a
+deleted file stays as written. Leave text that records the old location on
+purpose, such as an account of the move, and leave the records of archived
+engagements, the one just moved included, as they are. Stale paths into
+engagements archived earlier are updated the same way.
 
 ## Non-entity directories
 

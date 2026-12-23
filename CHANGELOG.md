@@ -82,6 +82,37 @@ scope.
 
 ## Entries
 
+### 12 — Update the paths that cite an archived engagement
+
+- **Date:** 2026-12-23
+- **Template ref:** #41
+- **Paths:** `AGENTS.md`, `context/artefacts.md`
+- **Kind:** `adapt`
+- **Change:** Archiving an engagement moves its directory, so paths citing it
+  pointed at nothing, and correcting one in `DECISIONS.md` failed as a rewrite
+  of a binding register. The closing commit now updates the paths in standing
+  artefacts and open engagements, and the next commit those in binding
+  registers, as a declared format change holding nothing else. `AGENTS.md`
+  points to the rule, because `aw lint` does not report a stale path.
+- **Migration:**
+  1. Check that entry 10 is applied: this change needs its `supersession-marks`
+     opt-in and `aw` 0.7.0 or later.
+  2. In the Engagement lifecycle section of your `context/artefacts.md`, add
+     this template's text from "Moving the directory breaks the paths that cite
+     it" to the end of the section.
+  3. In your `context/artefacts.md`, end the paragraph on the declared format
+     change, which here begins "With the opt-in", with this template's sentence
+     on the path update and its warnings.
+  4. In your `AGENTS.md`, end the bullet on closing an engagement with this
+     template's sentence on the paths that cite its directory.
+  5. Optional, after committing this entry: update the stale paths into
+     engagements you archived earlier, as the new text says.
+- **Already applied when:**
+  `awk '/^## /{f=($0=="## Engagement lifecycle")} f && /reformatted/{e=1} END{exit !e}' context/artefacts.md && tr -s '[:space:]' ' ' < AGENTS.md | grep -q 'breaks the paths that cite it'`
+  exits 0: the section names `reformatted`, and `AGENTS.md` points to it.
+- **Verify:** the condition under `Already applied when` holds. Before the
+  change it fails.
+
 ### 11 — Name `aw bootstrap` as the way to activate the hook
 
 - **Date:** 2026-10-30
