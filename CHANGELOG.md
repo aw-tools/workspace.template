@@ -82,6 +82,44 @@ scope.
 
 ## Entries
 
+### 12 — Update register paths when an engagement is archived
+
+- **Date:** 2026-12-03
+- **Template ref:** `doc/register-pointer-follow`
+- **Paths:** `context/artefacts.md`
+- **Kind:** `adapt`
+- **Change:** Archiving an engagement moves its directory, so paths in
+  `DECISIONS.md` citing its files pointed at nothing, and editing them failed as
+  a rewrite of a binding register. The closing commit now updates those paths
+  and changes the register's `reformatted` field, declaring a format change.
+  Such a commit may add no entry, and a warning that only follows a moved file
+  needs no reading.
+- **Migration:**
+  1. Install or upgrade `aw` to 0.7.0 or later, and take the
+     `supersession-marks` opt-in of entry 10.
+  2. In the Engagement lifecycle section of your `context/artefacts.md`, add
+     this template's paragraph on updating register paths in the closing commit.
+  3. In the paragraph of your `context/artefacts.md` beginning "With the
+     opt-in", replace the requirement of a commit of its own with a commit that
+     adds no entry, and add that a warning whose only change is a path following
+     its moved file needs no reading for the human. This template's wording is
+     the reference.
+  4. Optional: in a commit that adds no entry, update each stale path in your
+     register that points into an already archived engagement, where the file
+     exists at its new path, and change `reformatted` to a value that differs in
+     text from the committed one.
+- **Already applied when:**
+  `awk '/^## /{f=($0=="## Engagement lifecycle")} f && /reformatted/{e=1} END{exit !e}' context/artefacts.md && ! tr -s '[:space:]' ' ' < context/artefacts.md | grep -q 'a commit of its own that adds'`
+  exits 0: the section names `reformatted`, and no commit of its own is asked
+  for.
+- **Verify:** the condition under `Already applied when` holds. Before the
+  change it fails.
+- **If your copy has diverged:** keep your wording. Two facts must hold: the
+  closing commit updates register paths into the moved directory, and a commit
+  declaring a format change may add no entry but needs no commit of its own.
+  Where your wording differs from this template's, the `Already applied when`
+  test counts as passed when both facts hold.
+
 ### 11 — Name `aw bootstrap` as the way to activate the hook
 
 - **Date:** 2026-10-30
