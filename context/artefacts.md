@@ -112,15 +112,15 @@ mark added anywhere but the end of the register as a rewrite, and fails it as
 
 With the opt-in, the register's form can change, such as headings turned into
 the entries above or a label renamed in every entry, in a declared format
-change: a commit that adds `reformatted` to the register's frontmatter or
-changes its value, a date for instance, and adds no entry. Every recorded entry
-keeps its number and its place, and every entry a mark names stays named.
-`aw lint` compares no words: it fails a lost entry, a dropped mark or an added
-entry, but does not check the order of entries. It reports the changes of
-wording, grouped, warning of one confined to one or two entries. A warning whose
-only change is a path following its moved file needs no reading for the human.
-Give the human your reading of every other warning, and commit only after their
-yes.
+change: a commit of its own that adds `reformatted` to the register's
+frontmatter or changes its value, a date for instance. Every recorded entry
+keeps its number and its place, every entry a mark names stays named, and the
+commit adds no entry. `aw lint` compares no words: it fails a lost entry, a
+dropped mark or an added entry, but does not check the order of entries. It
+reports the changes of wording, grouped, warning of one confined to one or two
+entries. Give the human your reading of each warning, and commit only after
+their yes. The path update described under `Engagement lifecycle` is the one
+exception: its warnings need no reading for the human.
 
 ## Routing — the subject owns the record
 
@@ -216,20 +216,27 @@ still under `context/engagements/`, is a finding. Archiving is not mandatory —
 closed engagement whose ephemera all graduated by deletion is free to have no
 directory at all, exactly as before.
 
-With the `supersession-marks` opt-in, the closing commit also updates every path
-in a binding register, such as `DECISIONS.md`, that points into the moved
-directory, and changes the register's `reformatted` field in the same commit,
-which declares the format change. The new value must differ in text from the one
-the register holds at the last commit, as `aw` declares a format change only
-when that text changes, so a second change on the same date needs a different
-value, such as a date with a suffix. A path is updated only where the cited file
-exists at its new path under `context/archive/<name>/`; a path to a file already
-deleted stays as written. A commit declaring a format change may add no entry,
-so when the closing commit adds an entry to a binding register, it leaves
-`reformatted` alone, and the path update goes in the next commit together with
-the `reformatted` change. A register whose paths into earlier archived
-engagements went stale may be brought current the same way, in any commit that
-adds no entry.
+Moving the directory breaks the paths that cite it. `aw lint` does not report
+them, so search `context/` for `engagements/<name>` and update them in two
+steps:
+
+1. **In the closing commit**, the paths in standing artefacts, such as
+   `FINDINGS.md` and `NOTES.md`, and in open engagements.
+2. **In the next commit**, the paths in binding registers, such as
+   `DECISIONS.md`. This needs the `supersession-marks` opt-in, because the
+   commit is a declared format change. Set `reformatted` to a value that differs
+   from the committed one, so a second change on the same date takes a suffix.
+   The commit holds nothing else: stage it and run `aw lint` before committing,
+   and undo every change of wording it reports that is not a path following its
+   target. If no path in a binding register needs updating, skip this commit and
+   leave `reformatted` alone.
+
+To update a path, change `engagements/` in it to `archive/`, and only where the
+file or directory it names exists under `context/archive/<name>/`; a path to a
+deleted file stays as written. Leave text that records the old location on
+purpose, such as an account of the move, and leave the records of archived
+engagements, the one just moved included, as they are. Stale paths into
+engagements archived earlier are updated the same way.
 
 ## Non-entity directories
 

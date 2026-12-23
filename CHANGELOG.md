@@ -82,43 +82,36 @@ scope.
 
 ## Entries
 
-### 12 — Update register paths when an engagement is archived
+### 12 — Update the paths that cite an archived engagement
 
 - **Date:** 2026-12-23
-- **Template ref:** `doc/register-pointer-follow`
-- **Paths:** `context/artefacts.md`
+- **Template ref:** #41
+- **Paths:** `AGENTS.md`, `context/artefacts.md`
 - **Kind:** `adapt`
-- **Change:** Archiving an engagement moves its directory, so paths in
-  `DECISIONS.md` citing its files pointed at nothing, and editing them failed as
-  a rewrite of a binding register. The closing commit now updates those paths
-  and changes the register's `reformatted` field, declaring a format change.
-  Such a commit may add no entry, and a warning that only follows a moved file
-  needs no reading.
+- **Change:** Archiving an engagement moves its directory, so paths citing it
+  pointed at nothing, and correcting one in `DECISIONS.md` failed as a rewrite
+  of a binding register. The closing commit now updates the paths in standing
+  artefacts and open engagements, and the next commit those in binding
+  registers, as a declared format change holding nothing else. `AGENTS.md`
+  points to the rule, because `aw lint` does not report a stale path.
 - **Migration:**
-  1. Install or upgrade `aw` to 0.7.0 or later, and take the
-     `supersession-marks` opt-in of entry 10.
+  1. Check that entry 10 is applied: this change needs its `supersession-marks`
+     opt-in and `aw` 0.7.0 or later.
   2. In the Engagement lifecycle section of your `context/artefacts.md`, add
-     this template's paragraph on updating register paths in the closing commit.
-  3. In the paragraph of your `context/artefacts.md` beginning "With the
-     opt-in", replace the requirement of a commit of its own with a commit that
-     adds no entry, and add that a warning whose only change is a path following
-     its moved file needs no reading for the human. This template's wording is
-     the reference.
-  4. Optional: in a commit that adds no entry, update each stale path in your
-     register that points into an already archived engagement, where the file
-     exists at its new path, and change `reformatted` to a value that differs in
-     text from the committed one.
+     this template's text from "Moving the directory breaks the paths that cite
+     it" to the end of the section.
+  3. In your `context/artefacts.md`, end the paragraph on the declared format
+     change, which here begins "With the opt-in", with this template's sentence
+     on the path update and its warnings.
+  4. In your `AGENTS.md`, end the bullet on closing an engagement with this
+     template's sentence on the paths that cite its directory.
+  5. Optional, after committing this entry: update the stale paths into
+     engagements you archived earlier, as the new text says.
 - **Already applied when:**
-  `awk '/^## /{f=($0=="## Engagement lifecycle")} f && /reformatted/{e=1} END{exit !e}' context/artefacts.md && ! tr -s '[:space:]' ' ' < context/artefacts.md | grep -q 'a commit of its own that adds'`
-  exits 0: the section names `reformatted`, and no commit of its own is asked
-  for.
+  `awk '/^## /{f=($0=="## Engagement lifecycle")} f && /reformatted/{e=1} END{exit !e}' context/artefacts.md && tr -s '[:space:]' ' ' < AGENTS.md | grep -q 'breaks the paths that cite it'`
+  exits 0: the section names `reformatted`, and `AGENTS.md` points to it.
 - **Verify:** the condition under `Already applied when` holds. Before the
   change it fails.
-- **If your copy has diverged:** keep your wording. Two facts must hold: the
-  closing commit updates register paths into the moved directory, and a commit
-  declaring a format change may add no entry but needs no commit of its own.
-  Where your wording differs from this template's, the `Already applied when`
-  test counts as passed when both facts hold.
 
 ### 11 — Name `aw bootstrap` as the way to activate the hook
 
