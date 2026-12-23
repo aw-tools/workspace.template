@@ -89,16 +89,17 @@ scope.
 - **Paths:** `.claude/settings.json`, `AGENTS.md`, `context/artefacts.md`
 - **Kind:** `adapt`
 - **Change:** An agent can save a plan in its own folder, on one machine and
-  outside git, where it is lost like agent memory. `AGENTS.md` now sends every
-  plan to its engagement. The template turns off Claude Code's plan sidebar,
-  which asks for such files. A plan for a single pull request goes in the
-  engagement that owns the work and opens a new one only when none fits.
+  outside git, where other sessions and machines never see it. `AGENTS.md` now
+  sends every plan to its engagement. The template turns off Claude Code's plan
+  sidebar, which asks for such files. A plan for a single pull request goes in
+  the engagement that owns the work and opens a new one only when none fits.
 - **Migration:**
   1. In your `AGENTS.md`, replace the rule on agent memory with this template's
-     rule on memory and plan files, and take its wording for when a thread
-     leaves its engagement.
+     rule on memory and plan files. In the bullet on `remits`, take this
+     template's sentence on when a thread leaves its engagement.
   2. In your `context/artefacts.md`, take this template's wording for the `plan`
-     kind and for `When a thread leaves its engagement`.
+     bullet under `Kinds` and for the quoted rule under
+     `When a thread leaves its engagement`.
   3. If you keep a `.claude/settings.json`, set `"cc-plugin-plan@builtin"` to
      `false` under `enabledPlugins`, keeping your other keys. Edit the file by
      hand: `claude plugin disable` writes to your user settings instead.
@@ -110,10 +111,11 @@ scope.
   `false`.
 - **Verify:** the condition under `Already applied when` holds. Before the
   change it fails.
-- **If your copy has diverged:** keep your wording. Two things must hold: every
-  plan is filed in its engagement, never only in the agent's own files; and a
-  plan for a single pull request stays in the engagement that owns the work.
-  Where your wording differs, the phrase tests count as passed when both hold.
+- **If your copy has diverged:** do not replace a rule you have reworded; add
+  what it lacks. Two things must hold: every plan is filed in its engagement,
+  never only in the agent's own files; and a plan for a single pull request
+  stays in the engagement that owns the work. Where your wording differs, the
+  phrase tests count as passed when both hold.
 
 ### 12 — Update the paths that cite an archived engagement
 
