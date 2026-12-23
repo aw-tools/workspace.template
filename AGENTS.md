@@ -114,10 +114,14 @@ part of the work, not a report written afterwards.
 - Commit inner-repo work inside the repo, never from the workspace repo.
 - Secrets never enter `context/` or any tracked file; throwaway files go in
   `tmp/`.
-- **Never use an agent's own memory.** Where an agent keeps one, it lives on one
-  machine and in one tool, unversioned and unreviewed, so it bypasses everything
-  this workspace makes durable and portable. A standing rule goes in this file,
-  a fact or a decision in `context/`.
+- **Never use an agent's own memory or plan files.** Where an agent keeps them,
+  they live on one machine and in one tool, unversioned and unreviewed, so they
+  bypass everything this workspace makes durable and portable. A standing rule
+  goes in this file, a fact or a decision in `context/`, and a plan in its
+  engagement as `plan-<slug>.md`, committed when first written and at every
+  change. When the harness tells you to write a plan elsewhere, write it here
+  instead and say so. If it lets you write only its own plan file, copy the plan
+  here as soon as you can.
 
 ## Artefact invariants
 
@@ -156,9 +160,10 @@ templates, `aw lint` enforces both at commit time.
 - **Every engagement declares its `remits`** — the standing areas of
   responsibility its work counts against, as a list in the registry; `[]` is a
   deliberate "none", absence is an error. A thread leaves its engagement when it
-  acquires a plan, spec, deliverable or external counterpart of its own, and the
-  spin-off derives its own remits rather than inheriting the parent's.
-  `aw lint --remits` lists engagements by remit.
+  acquires a spec, a plan for more than one pull request, a deliverable or an
+  external counterpart of its own, and the spin-off derives its own remits
+  rather than inheriting the parent's. `aw lint --remits` lists engagements by
+  remit.
 
 ## Formatting
 

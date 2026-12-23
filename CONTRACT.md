@@ -27,7 +27,8 @@ The rest of the starting layer is guidance rather than an enforced file list:
   given. Left on, the guard refuses `Write` and `Edit` while leaving shell
   writes untouched, which costs a worker its safest editing tools without
   containing anything. It also switches off Claude Code's memory, which
-  `aw doctor` reports when left on;
+  `aw doctor` reports when left on, and its plan sidebar, which writes plans
+  outside the workspace;
 - `AGENTS.md`, with `CLAUDE.md` as a symlink to it;
 - `README.md`;
 - `bin/bootstrap`;

@@ -2,5 +2,8 @@
   "autoMemoryEnabled": false,
   "worktree": {
     "bgIsolation": "none"
+  },
+  "enabledPlugins": {
+    "cc-plugin-plan@builtin": false
   }
 }
