@@ -82,6 +82,39 @@ scope.
 
 ## Entries
 
+### 13 — Keep plans in the workspace
+
+- **Date:** 2026-12-23
+- **Template ref:** #42
+- **Paths:** `.claude/settings.json`, `AGENTS.md`, `context/artefacts.md`
+- **Kind:** `adapt`
+- **Change:** An agent can save a plan in its own folder, on one machine and
+  outside git, where it is lost like agent memory. `AGENTS.md` now sends every
+  plan to its engagement. The template turns off Claude Code's plan sidebar,
+  which asks for such files. A plan for a single pull request goes in the
+  engagement that owns the work and opens a new one only when none fits.
+- **Migration:**
+  1. In your `AGENTS.md`, replace the rule on agent memory with this template's
+     rule on memory and plan files, and take its wording for when a thread
+     leaves its engagement.
+  2. In your `context/artefacts.md`, take this template's wording for the `plan`
+     kind and for `When a thread leaves its engagement`.
+  3. If you keep a `.claude/settings.json`, set `"cc-plugin-plan@builtin"` to
+     `false` under `enabledPlugins`, keeping your other keys. Edit the file by
+     hand: `claude plugin disable` writes to your user settings instead.
+- **Already applied when:**
+  `tr -s '[:space:]' ' ' < AGENTS.md | grep -q 'own memory or plan files.*a plan for more than one pull request'`
+  and
+  `tr -s '[:space:]>' ' ' < context/artefacts.md | grep -q 'a plan for more than one pull request'`
+  succeed, and `.claude/settings.json`, where you keep one, sets the key to
+  `false`.
+- **Verify:** the condition under `Already applied when` holds. Before the
+  change it fails.
+- **If your copy has diverged:** keep your wording. Two things must hold: every
+  plan is filed in its engagement, never only in the agent's own files; and a
+  plan for a single pull request stays in the engagement that owns the work.
+  Where your wording differs, the phrase tests count as passed when both hold.
+
 ### 12 — Update the paths that cite an archived engagement
 
 - **Date:** 2026-12-23

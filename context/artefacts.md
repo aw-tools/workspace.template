@@ -31,8 +31,9 @@ lives one topic directory below, in `context/engagements/<topic>/`, named
   later entry changes it.
 - **spec** — what and why, with acceptance criteria, before implementation.
   Authority ends at its application's exit gate.
-- **plan** — units, dependencies, sequencing for a multi-unit effort. Same fate
-  as spec: spent at the exit gate, residue lives in decisions and the ledger.
+- **plan** — units, dependencies, sequencing for an effort of one pull request
+  or many. Same fate as spec: spent at the exit gate, residue lives in decisions
+  and the ledger.
 - **ledger** — the live run record of an engagement: lane map, unit and gate
   status, verification verbatim. Closes with the engagement.
 - **handover** — the brief that launches a worker session on one unit. Expires
@@ -180,15 +181,17 @@ remits: it is the handover, not an index.
 ### When a thread leaves its engagement
 
 > **A thread leaves its engagement when it acquires something of its own.** Any
-> one of these is the trigger: it needs a plan or spec; it produces a
-> deliverable a reader outside the workspace will consume; or it gains an
-> external counterpart (a project or issue series, a PR series, a chat thread it
-> owns, a decision gate awaiting a named party). At that point open a new
-> engagement for it in the same commit that files the first such artefact,
-> deriving its own `remits`, and leave one line in the parent's ledger naming
-> what moved and where. A thread that only accumulates ledger entries, however
-> many, stays where it is. The trigger is a judgement the session makes; the
-> lint does not detect it.
+> one of these is the trigger: it needs a spec, or a plan for more than one pull
+> request; it produces a deliverable a reader outside the workspace will
+> consume; or it gains an external counterpart (a project or issue series, a PR
+> series, a chat thread it owns, a decision gate awaiting a named party). At
+> that point open a new engagement for it in the same commit that files the
+> first such artefact, deriving its own `remits`, and leave one line in the
+> parent's ledger naming what moved and where. A thread that only accumulates
+> ledger entries, however many, stays where it is. A plan for a single pull
+> request is filed in the engagement that already owns the work; open a new
+> engagement for it only when none fits. The trigger is a judgement the session
+> makes; the lint does not detect it.
 
 A spin-off derives its own `remits` from its own scope. The parent's list is the
 starting point, not a constraint: adding and dropping are both ordinary, and a
