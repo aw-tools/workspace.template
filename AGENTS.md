@@ -12,8 +12,8 @@ This checkout may be one of several, and other sessions push to the same
 remotes. A stale read is indistinguishable from a current one, so refresh before
 relying on what you read:
 
-- **At session start** — fetch the workspace and every member repository, then
-  fast-forward the workspace before reading `STATE.md`.
+- **At session start** — run `aw sync`, which fetches the workspace and every
+  member repository, then fast-forward the workspace before reading `STATE.md`.
 - **Before editing a register** (`STATE.md`, `DECISIONS.md`, `FINDINGS.md`, a
   ledger) — fetch the workspace, fast-forward, and re-read the section you are
   about to change.
@@ -50,6 +50,16 @@ a numbered changelog entry. Its `CHANGELOG.md` and `CONTRACT.md` are not
 materialised, so read both from the template repository; the
 `Replaying governed changes` section of `CONTRACT.md` holds the procedure, and
 an `applied` key records the newest entry this workspace has applied.
+
+`aw sync`, `aw status` and `aw doctor` say when newer template changes exist. On
+that notice, in this order:
+
+1. Fetch and fast-forward the workspace, then read `aw status` again: a teammate
+   may have applied the changes already.
+2. Find the pending entries as the procedure says, and show the human each one.
+3. Wait for the human's go, then follow the procedure.
+
+Pass a notice about a newer `aw` to the human.
 
 ## The durability layer
 
