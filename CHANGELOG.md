@@ -1,10 +1,10 @@
 # Changelog
 
 This file lists one entry per governed change to this template. An instance
-replays the entries it has not applied yet, in order, to bring its own copy of
-the governed layer up to date. It is not a release-notes file, and it does not
-follow the Keep a Changelog convention: that format answers "should I upgrade?";
-this one answers "how do I apply this?"
+replays the released entries it has not applied yet, in order, to bring its own
+copy of the governed layer up to date. It is not a release-notes file, and it
+does not follow the Keep a Changelog convention: that format answers "should I
+upgrade?"; this one answers "how do I apply this?"
 
 For the replay procedure, see the `Replaying governed changes` section of
 [`CONTRACT.md`](CONTRACT.md) in this repository.
@@ -81,6 +81,36 @@ An entry says how to apply a change, never how to undo one; reversal is out of
 scope.
 
 ## Entries
+
+### 14 — Act on the update notices from `aw`
+
+- **Date:** 2026-12-24
+- **Template ref:** #43
+- **Paths:** `AGENTS.md`
+- **Kind:** `adapt`
+- **Change:** From 0.8.0, `aw sync`, `aw status` and `aw doctor` say when newer
+  template changes exist. `AGENTS.md` now says what an agent does then, and
+  starts a session with `aw sync`. The replay procedure in `CONTRACT.md` now
+  reads the newest release and ends by recording it in `ref` and `sha`.
+- **Migration:**
+  1. Install or upgrade `aw` to 0.8.0 or later.
+  2. In the Orientation section of your `AGENTS.md`, take this template's
+     session-start rule, which names `aw sync`.
+  3. In the section of your `AGENTS.md` that names the replay procedure (entry
+     5), add this template's text on the notices: from "`aw sync`, `aw status`
+     and `aw doctor`" to the end of its `Staying current with the template`
+     section.
+- **Already applied when:**
+  `tr -s '[:space:]' ' ' < AGENTS.md | grep -q 'At session start[^.]*aw sync.*aw status. again.*human.s go'`
+  exits 0.
+- **Verify:** the condition under `Already applied when` holds. Before the
+  change it fails.
+- **If your copy has diverged:** do not replace a rule you have reworded; add
+  what it lacks. These must hold: a session starts with `aw sync`; on a template
+  notice the agent fetches, fast-forwards, reads `aw status` again, shows the
+  human each pending entry and waits for a go; a notice about `aw` goes to the
+  human. Where your wording differs, the phrase test counts as passed when these
+  hold.
 
 ### 13 — Keep plans in the workspace
 
