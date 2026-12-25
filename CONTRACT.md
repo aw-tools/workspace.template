@@ -144,7 +144,7 @@ the template repository rather than from its own tree.
    clone. If the `[template]` block is absent or has no `url`, the workspace was
    built by hand rather than by `aw init` and there is nothing to clone: say so,
    and before replaying anything get the template's address from the human, and
-   the starting point too if there is no `applied`.
+   the starting point too if there is no `applied`; set `applied` to it.
 
    Then check out the template's newest release: the highest
    `vMAJOR.MINOR.PATCH` tag, by the rule
